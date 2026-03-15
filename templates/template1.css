@@ -1,0 +1,134 @@
+/* template1.css - The Minimalist */
+.cv-layout {
+    font-family: 'Inter', sans-serif;
+    padding: 60px;
+    color: #334155;
+    background-color: white;
+    line-height: 1.6;
+}
+
+.cv-header {
+    text-align: left;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.cv-profile-img-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cv-profile-img-container img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.cv-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin: 0 0 5px 0;
+}
+
+.cv-title {
+    font-size: 1.25rem;
+    color: #64748b;
+    font-weight: 400;
+    margin: 0 0 15px 0;
+}
+
+.cv-contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.cv-contact-item i {
+    margin-right: 5px;
+}
+
+.cv-body {
+    display: flex;
+    gap: 50px;
+}
+
+.cv-main-col {
+    flex: 2;
+}
+
+.cv-sidebar-col {
+    flex: 1;
+}
+
+.cv-section {
+    margin-bottom: 30px;
+}
+
+.cv-section-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+.cv-item {
+    margin-bottom: 20px;
+}
+
+.cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+}
+
+.cv-item-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0;
+}
+
+.cv-item-meta {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.cv-item-subtitle {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.cv-item-desc {
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.cv-skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cv-skills-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.95rem;
+}
+.cv-skills-list li:last-child {
+    border-bottom: none;
+}

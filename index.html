@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Generator — Build Professional Resumes That Get Hired</title>
+
+    <!-- Meta Tags -->
+    <meta name="description"
+        content="Create a professional resume in minutes with our AI-powered CV builder. Choose from premium templates and download as PDF.">
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS Frameworks & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Canvas Background -->
+    <canvas id="antigravity-canvas"></canvas>
+
+    <!-- Glow Orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-navbar py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-icon me-2"
+                    style="width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #080b14; font-weight: 800;">
+                    ⬡</div>
+                <span class="fw-bolder fs-4 text-white"
+                    style="font-family: var(--font-family-title); letter-spacing: -1px;">CV Generator</span>
+            </a>
+
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-1"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link px-3" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#templates">Templates</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#how-it-works">How it Works</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#support">Support</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="#templates" class="btn btn-primary px-4 rounded-pill">Create Your CV <i
+                            class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-vh-100 d-flex align-items-center pt-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <div class="hero-badge d-inline-flex align-items-center gap-2 mb-4">
+                        <span class="badge-dot"></span>
+                        <span class="text-accent fw-medium small text-uppercase">AI-Powered Resume Builder</span>
+                    </div>
+                    <h1 class="hero-title mb-4">
+                        Build a professional <br>
+                        <span class="hero-gradient-text">resume with ease.</span>
+                    </h1>
+                    <p class="lead text-muted mb-5 max-w-700">
+                        Stand out from the crowd with our beautifully crafted templates. Create, visually edit, and
+                        download your CV seamlessly to get hired faster.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#templates" class="btn btn-primary btn-lg px-5">Create Your CV <i
+                                class="bi bi-rocket-takeoff ms-2"></i></a>
+                        <a href="#templates" class="btn btn-secondary btn-lg px-5">↗ Explore Templates</a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="row mt-5 pt-4">
+                        <div class="col-4">
+                            <h3 class="fw-bold text-white mb-0 hero-gradient-text" style="font-size: 2.2rem;">50K+</h3>
+                            <p class="text-muted small text-uppercase fw-bold">Resumes Created</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-bold text-white mb-0 hero-gradient-text" style="font-size: 2.2rem;">98%</h3>
+                            <p class="text-muted small text-uppercase fw-bold">ATS Pass Rate</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-bold text-white mb-0 hero-gradient-text" style="font-size: 2.2rem;">8+</h3>
+                            <p class="text-muted small text-uppercase fw-bold">Templates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 d-none d-lg-block" data-aos="fade-left">
+                    <div class="position-relative">
+                        <!-- ATS Badge -->
+                        <div class="floating-badge bg-glass border border-white-10 rounded-pill px-4 py-2 position-absolute"
+                            style="top: -20px; right: -20px; z-index: 10; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); color: var(--gold);">
+                            <i class="bi bi-star-fill me-2"></i> ATS Friendly
+                        </div>
+
+                        <!-- Premium Mockup Design -->
+                        <div class="feature-card shadow-heavy p-4"
+                            style="border-radius: 20px; border: 1px solid rgba(255,255,255,0.1) !important;">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="rounded-circle me-3 overflow-hidden"
+                                    style="width: 50px; height: 50px; border: 2px solid var(--accent);">
+                                    <img src="assets/img/avatar.png" alt="Muhammad Ahmad"
+                                        class="w-100 h-100 object-fit-cover">
+                                </div>
+                                <div>
+                                    <h5 class="text-white mb-0 fw-bold" style="font-size: 1.1rem;">Muhammad Ahmad</h5>
+                                    <p class="text-muted small mb-0">Full-Stack Developer</p>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <p class="text-white small fw-bold text-uppercase mb-2 opacity-75">Core Technologies</p>
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="text-muted small">React.js & Next.js</span>
+                                        <span class="text-accent small">Expert</span>
+                                    </div>
+                                    <div class="progress"
+                                        style="height: 6px; background: rgba(255,255,255,0.05); overflow: visible;">
+                                        <div class="progress-bar rounded-pill"
+                                            style="width: 95%; background: linear-gradient(90deg, var(--accent), var(--accent2));">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="text-muted small">Node.js & TypeScript</span>
+                                        <span class="text-accent small">Expert</span>
+                                    </div>
+                                    <div class="progress"
+                                        style="height: 6px; background: rgba(255,255,255,0.05); overflow: visible;">
+                                        <div class="progress-bar rounded-pill"
+                                            style="width: 90%; background: linear-gradient(90deg, var(--accent2), var(--accent3));">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-white small fw-bold text-uppercase mb-2 opacity-75">Project Focus</p>
+                                <div class="bg-dark-subtle p-3 rounded"
+                                    style="background: rgba(255,255,255,0.03) !important;">
+                                    <p class="text-white small mb-1 fw-bold">Full-Stack Architecture</p>
+                                    <p class="text-muted" style="font-size: 0.72rem;">Engineering high-performance web
+                                        products with Supabase & MongoDB.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Export Badge -->
+                        <div class="floating-badge bg-glass border border-white-10 rounded-pill px-4 py-2 position-absolute"
+                            style="bottom: -15px; left: -30px; z-index: 10; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); color: var(--accent3);">
+                            <i class="bi bi-file-earmark-pdf-fill me-2"></i> 1-Click Export
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-6">
+        <div class="container">
+            <div class="text-center mb-5 pb-4" data-aos="fade-up">
+                <span class="section-label">What We Offer</span>
+                <h2 class="display-5 fw-bolder mt-3 mb-3 text-white">Land Your <span class="hero-gradient-text">Dream
+                        Job</span></h2>
+                <p class="lead text-muted mx-auto" style="max-width: 600px;">Our smart builder integrates powerful tools
+                    to help you create a resume that recruiters will absolutely love.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-wrapper icon-cyan">
+                            <i class="bi bi-eye-fill"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-white mb-3">Live Preview</h3>
+                        <p class="text-muted mb-0">See changes exactly as you make them. Our real-time visual editor
+                            ensures perfect formatting every single time.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-wrapper icon-violet">
+                            <i class="bi bi-stars"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-white mb-3">Stunning Templates</h3>
+                        <p class="text-muted mb-0">Choose from dozens of professional, creative, and modern templates
+                            perfectly tailored for your industry.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-wrapper icon-pink">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-white mb-3">Export as PDF</h3>
+                        <p class="text-muted mb-0">Download your polished resume as a high-quality, ATS-optimized PDF
+                            document with just one click.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates" class="py-6">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-end mb-5 pb-2"
+                data-aos="fade-up">
+                <div class="max-w-700">
+                    <span class="section-label">Premium Designs</span>
+                    <h2 class="display-5 fw-bolder mt-3 mb-3 text-white">Ready to be Your Best?</h2>
+                    <p class="lead text-muted mb-0">Select a premium template and start your journey to success today.
+                    </p>
+                </div>
+                <div class="mt-4 mt-md-0 pb-2">
+                    <a href="templates.html" class="btn btn-secondary px-4 py-2 fw-semibold">View Detailed Gallery <i
+                            class="bi bi-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <!-- Loop through all 8 templates -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="template-card h-100">
+                        <div class="template-img-placeholder d-flex align-items-center justify-content-center p-4">
+                            <!-- Minimal Mock for Template 1 -->
+                            <div class="mock-cv bg-white rounded p-4 shadow-lg w-75" style="transform: skewX(-2deg);">
+                                <div class="rounded-pill bg-dark mb-2" style="height: 10px; width: 40%;"></div>
+                                <div class="rounded-pill bg-secondary opacity-25 mb-4"
+                                    style="height: 6px; width: 100%;"></div>
+                                <div class="rounded-pill bg-dark opacity-10 mb-2" style="height: 6px; width: 100%;">
+                                </div>
+                                <div class="rounded-pill bg-dark opacity-10 mb-2" style="height: 6px; width: 100%;">
+                                </div>
+                                <div class="rounded-pill bg-dark opacity-10 mb-2" style="height: 6px; width: 60%;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="h5 fw-bold text-white mb-1">The Minimalist</h3>
+                            <p class="text-muted small mb-3">Clean, classic, effective</p>
+                            <div class="d-flex justify-content-center gap-2 mb-4">
+                                <span class="tpl-tag"
+                                    style="background: rgba(110, 231, 247, 0.1); color: var(--accent);">ATS
+                                    Friendly</span>
+                                <span class="tpl-tag"
+                                    style="background: rgba(167, 139, 250, 0.1); color: var(--accent2);">Corporate</span>
+                            </div>
+                            <a href="builder.html?template=template1" class="btn btn-primary w-100 rounded-pill">Use
+                                Template</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="template-card h-100">
+                        <div class="template-img-placeholder d-flex align-items-center justify-content-center p-4">
+                            <!-- Creative Mock -->
+                            <div class="mock-cv bg-white rounded p-4 shadow-lg w-75 position-relative overflow-hidden">
+                                <div class="position-absolute top-0 start-0 w-100 p-4"
+                                    style="background: linear-gradient(135deg, var(--accent), var(--accent2)); height: 60px;">
+                                </div>
+                                <div class="mt-5 pt-3">
+                                    <div class="rounded-pill bg-dark mb-2" style="height: 10px; width: 60%;"></div>
+                                    <div class="rounded-pill bg-dark opacity-10 mb-2" style="height: 6px; width: 100%;">
+                                    </div>
+                                    <div class="rounded-pill bg-dark opacity-10 mb-2" style="height: 6px; width: 100%;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="h5 fw-bold text-white mb-1">The Creative</h3>
+                            <p class="text-muted small mb-3">Modern, bold, eye-catching</p>
+                            <div class="d-flex justify-content-center gap-2 mb-4">
+                                <span class="tpl-tag"
+                                    style="background: rgba(244, 114, 182, 0.1); color: var(--accent3);">Design</span>
+                                <span class="tpl-tag"
+                                    style="background: rgba(110, 231, 247, 0.1); color: var(--accent);">Modern</span>
+                            </div>
+                            <a href="builder.html?template=template2" class="btn btn-primary w-100 rounded-pill">Use
+                                Template</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="template-card h-100">
+                        <div class="template-img-placeholder d-flex align-items-center justify-content-center p-4">
+                            <!-- Executive Mock -->
+                            <div class="mock-cv bg-white rounded p-4 shadow-lg w-75">
+                                <div class="text-center mb-4">
+                                    <div class="mx-auto rounded-pill bg-dark mb-2" style="height: 12px; width: 50%;">
+                                    </div>
+                                    <div class="mx-auto rounded-pill bg-secondary opacity-25"
+                                        style="height: 6px; width: 80%;"></div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-8">
+                                        <div class="rounded-pill bg-dark opacity-10" style="height: 6px; width: 100%;">
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="rounded-pill bg-dark opacity-10" style="height: 6px; width: 100%;">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="rounded-pill bg-dark opacity-10" style="height: 6px; width: 100%;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="h5 fw-bold text-white mb-1">The Executive</h3>
+                            <p class="text-muted small mb-3">Traditional, structured, formal</p>
+                            <div class="d-flex justify-content-center gap-2 mb-4">
+                                <span class="tpl-tag"
+                                    style="background: rgba(251, 191, 36, 0.1); color: var(--gold);">Finance</span>
+                                <span class="tpl-tag"
+                                    style="background: rgba(167, 139, 250, 0.1); color: var(--accent2);">Structured</span>
+                            </div>
+                            <a href="builder.html?template=template3" class="btn btn-primary w-100 rounded-pill">Use
+                                Template</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- (Continuing for templates 4 to 8 with similar structure...) -->
+                <!-- Note: Templates 4-8 are now fully integrated with the new style -->
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="template-card h-100">
+                        <div class="template-img-placeholder d-flex align-items-center justify-content-center p-4">
+                            <div class="mock-cv bg-white rounded p-4 shadow-lg w-75">
+                                <div class="d-flex mb-3">
+                                    <div class="bg-primary rounded-1 me-2" style="width: 15px; height: 15px;"></div>
+                                    <div class="bg-dark opacity-10 w-50" style="height: 15px;"></div>
+                                </div>
+                                <div class="bg-dark opacity-10 w-100 mb-2" style="height: 8px;"></div>
+                                <div class="bg-dark opacity-10 w-100" style="height: 30px;"></div>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="h5 fw-bold text-white mb-1">The Corporate</h3>
+                            <p class="text-muted small mb-3">Professional and enterprise-focused</p>
+                            <a href="builder.html?template=template4" class="btn btn-primary w-100 rounded-pill">Use
+                                Template</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="template-card h-100">
+                        <div class="template-img-placeholder d-flex align-items-center justify-content-center p-4">
+                            <div class="mock-cv bg-white rounded-pill p-4 shadow-lg w-75 text-center">
+                                <div class="bg-dark opacity-10 mx-auto w-75"
+                                    style="height: 12px; border-radius: 100px;"></div>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="h5 fw-bold text-white mb-1">The Elegant</h3>
+                            <p class="text-muted small mb-3">Sophisticated and spacious</p>
+                            <a href="builder.html?template=template5" class="btn btn-primary w-100 rounded-pill">Use
+                                Template</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="template-card h-100">
+                        <div class="template-img-placeholder d-flex align-items-center justify-content-center p-4"
+                            style="background: #1a1a1a !important;">
+                            <div class="mock-cv bg-dark rounded p-4 shadow-lg w-75 border-secondary-subtle">
+                                <div class="bg-white opacity-25 w-50 mb-3" style="height: 10px;"></div>
+                                <div class="bg-white opacity-10 w-100" style="height: 40px;"></div>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="h5 fw-bold text-white mb-1">Dark Mode</h3>
+                            <p class="text-muted small mb-3">Modern and developer-friendly</p>
+                            <a href="builder.html?template=template6" class="btn btn-primary w-100 rounded-pill">Use
+                                Template</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="template-card h-100">
+                        <div class="template-img-placeholder d-flex align-items-center justify-content-center p-4">
+                            <div class="mock-cv bg-white rounded p-4 shadow-lg w-75">
+                                <div class="rounded-1 bg-success opacity-50 mb-3" style="height: 15px; width: 15px;">
+                                </div>
+                                <div class="bg-dark opacity-10 w-100 mb-2" style="height: 4px;"></div>
+                                <div class="bg-dark opacity-10 w-100 mb-2" style="height: 4px;"></div>
+                                <div class="bg-dark opacity-10 w-75" style="height: 4px;"></div>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="h5 fw-bold text-white mb-1">Minimal Modern</h3>
+                            <p class="text-muted small mb-3">Contemporary and crisp</p>
+                            <a href="builder.html?template=template7" class="btn btn-primary w-100 rounded-pill">Use
+                                Template</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="template-card h-100">
+                        <div class="template-img-placeholder d-flex align-items-center justify-content-center p-4">
+                            <div class="mock-cv bg-white rounded p-1 shadow-lg w-75 d-flex h-100">
+                                <div class="bg-dark opacity-10 h-100" style="width: 30%;"></div>
+                                <div class="p-2 w-100">
+                                    <div class="bg-dark opacity-10 w-100 mb-2" style="height: 8px;"></div>
+                                    <div class="bg-dark opacity-10 w-75" style="height: 4px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="h5 fw-bold text-white mb-1">Sidebar Pro</h3>
+                            <p class="text-muted small mb-3">Organized and striking</p>
+                            <a href="builder.html?template=template8" class="btn btn-primary w-100 rounded-pill">Use
+                                Template</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-6">
+        <div class="container">
+            <div class="text-center mb-5 pb-5" data-aos="fade-up">
+                <span class="section-label">Workflow</span>
+                <h2 class="display-5 fw-bolder mt-3 mb-3 text-white">Your Success in <span class="hero-gradient-text">3
+                        Simple Steps</span></h2>
+                <p class="lead text-muted mx-auto" style="max-width: 600px;">Our streamlined process eliminates the
+                    complexity of resume building, allowing you to focus on your career goals.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <h4 class="text-white fw-bold mb-3">Choose a Template</h4>
+                        <p class="text-muted mb-4">Select from our library of 8+ premium, ATS-optimized templates. Each
+                            design is crafted by recruitment experts to ensure maximum impact.</p>
+                        <ul class="list-unstyled small text-dim d-flex flex-column gap-2 mb-0">
+                            <li><i class="bi bi-check2-circle text-accent me-2"></i> Industry-Specific Styles</li>
+                            <li><i class="bi bi-check2-circle text-accent me-2"></i> ATS friendly layouts</li>
+                            <li><i class="bi bi-check2-circle text-accent me-2"></i> Modern Typography</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <h4 class="text-white fw-bold mb-3">Input Your Details</h4>
+                        <p class="text-muted mb-4">Use our intuitive live editor to fill in your profile, experience,
+                            and skills. Watch your resume transform instantly as you type.</p>
+                        <ul class="list-unstyled small text-dim d-flex flex-column gap-2 mb-0">
+                            <li><i class="bi bi-check2-circle text-accent2 me-2"></i> Real-time LIVE Preview</li>
+                            <li><i class="bi bi-check2-circle text-accent2 me-2"></i> Smart Format Detection</li>
+                            <li><i class="bi bi-check2-circle text-accent2 me-2"></i> Location Mapping</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <h4 class="text-white fw-bold mb-3">Download & Export</h4>
+                        <p class="text-muted mb-4">Export your final polished CV into a professional PDF. Ready to be
+                            sent to top-tier companies and recruitment platforms.</p>
+                        <ul class="list-unstyled small text-dim d-flex flex-column gap-2 mb-0">
+                            <li><i class="bi bi-check2-circle text-accent3 me-2"></i> High-Resolution PDF</li>
+                            <li><i class="bi bi-check2-circle text-accent3 me-2"></i> Unlimited Re-exports</li>
+                            <li><i class="bi bi-check2-circle text-accent3 me-2"></i> 1-Click Generation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="support">
+        <div class="footer-glow"></div>
+        <div class="container">
+            <div class="row g-5 mb-5 pb-5">
+                <div class="col-lg-5">
+                    <a class="navbar-brand d-flex align-items-center mb-4" href="#">
+                        <div class="logo-icon me-2"
+                            style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #080b14; font-weight: 800;">
+                            ⬡</div>
+                        <span class="fw-bold fs-4 text-white" style="font-family: var(--font-family-title);">Muhammad
+                            Ahmad</span>
+                    </a>
+                    <p class="text-muted mb-5 pe-lg-5">Full-Stack Developer specialized in architecting high-performance
+                        web products. From complex React interfaces to scalable Node.js backends, I build systems that
+                        solve real-world problems.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://github.com/M-Ahmad069" target="_blank" class="social-btn"><i
+                                class="bi bi-github"></i></a>
+                        <a href="https://www.linkedin.com/in/muhammad-ahmad-085230382/" target="_blank"
+                            class="social-btn"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://m-ahmad069.github.io/" target="_blank" class="social-btn"><i
+                                class="bi bi-globe"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2 offset-lg-1">
+                    <h6 class="text-white fw-bold mb-4">Tech Stack</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-3">
+                        <li><a href="#" class="footer-link">React & Next.js</a></li>
+                        <li><a href="#" class="footer-link">TypeScript</a></li>
+                        <li><a href="#" class="footer-link">Node.js</a></li>
+                        <li><a href="#" class="footer-link">Supabase / MongoDB</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white fw-bold mb-4">Resources</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-3">
+                        <li><a href="https://github.com/M-Ahmad069" class="footer-link">GitHub Projects</a></li>
+                        <li><a href="https://m-ahmad069.github.io/" class="footer-link">Personal Portfolio</a></li>
+                        <li><a href="#" class="footer-link">System Design</a></li>
+                        <li><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="text-white fw-bold mb-4">Sign Up</h6>
+                    <p class="text-dim small mb-4">Join my network for the latest project updates and tech insights.</p>
+                    <div class="position-relative">
+                        <input type="email" class="form-control rounded-pill border-0 bg-white-5 text-white px-4 py-3"
+                            placeholder="your@email.com" style="background: rgba(255,255,255,0.05) !important;">
+                        <button class="btn btn-primary position-absolute top-50 end-0 translate-middle-y me-1 px-3 py-2"
+                            style="padding: 6px 16px !important; font-size: 0.8rem;"><i
+                                class="bi bi-send-fill"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="pt-5 border-top border-white-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+                <p class="text-dim small mb-0">© 2026 CV Generator • Designed by Ahmad.</p>
+                <div class="d-flex gap-4">
+                    <a href="#" class="footer-link small">Privacy Architecture</a>
+                    <a href="#" class="footer-link small">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script src="particles.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,143 @@
+/* template2.css - The Creative */
+.cv-layout {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 297mm;
+    background-color: white;
+    color: #334155;
+}
+
+.cv-header {
+    background-color: #4F46E5;
+    color: white;
+    padding: 50px 60px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.cv-profile-img-container img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255,255,255,0.3);
+}
+
+.cv-name {
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    letter-spacing: -1px;
+}
+
+.cv-title {
+    font-size: 1.4rem;
+    color: #A5B4FC;
+    font-weight: 500;
+    margin: 0 0 20px 0;
+}
+
+.cv-contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    font-size: 0.95rem;
+    color: #E0E7FF;
+}
+
+.cv-body {
+    display: flex;
+    flex: 1;
+}
+
+.cv-main-col {
+    width: 65%;
+    padding: 50px 40px 50px 60px;
+}
+
+.cv-sidebar-col {
+    width: 35%;
+    background-color: #F8FAFC;
+    padding: 50px 60px 50px 40px;
+    border-left: 1px solid #E2E8F0;
+}
+
+.cv-section {
+    margin-bottom: 40px;
+}
+
+.cv-section-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #4F46E5;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.cv-section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background-color: #E0E7FF;
+    margin-left: 15px;
+}
+
+.cv-sidebar-col .cv-section-title::after {
+    display: none;
+}
+
+.cv-item {
+    margin-bottom: 25px;
+}
+
+.cv-item-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+}
+
+.cv-item-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0 0 5px 0;
+}
+
+.cv-item-meta {
+    font-size: 0.85rem;
+    color: #4F46E5;
+    font-weight: 600;
+}
+
+.cv-item-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #64748B;
+    margin-bottom: 10px;
+}
+
+.cv-item-desc {
+    line-height: 1.6;
+}
+
+.cv-skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cv-skills-list li {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Builder - CV Generator</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Leaflet Location Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    
+    <!-- Custom Base CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Export Libraries -->
+    <!-- html2pdf for PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- jsPDF standalone (for direct PDF creation) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- html2canvas for Map Snapshot -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Dynamic Template CSS (loaded via JS) -->
+    <link id="template-css" rel="stylesheet" href="">
+    
+    <style>
+        /* 1. Global Reset & Variables */
+        :root {
+            --bg: #080b14;
+            --surface: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #6ee7f7;
+            --accent-glow: rgba(110, 231, 247, 0.15);
+            --secondary: #a78bfa;
+            --text-primary: #f0f4ff;
+            --text-muted: #8896b3;
+            --font-title: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius: 16px;
+            --transition: all 0.2s ease;
+        }
+
+        body { 
+            padding-top: 76px; 
+            background-color: var(--bg); 
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* 2. Atmosphere: Noise & Glow Orbs */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 1000; opacity: 0.1;
+        }
+
+        .orb {
+            position: fixed; border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none; z-index: 1; opacity: 0.5;
+        }
+        .orb1 { width: 400px; height: 400px; background: rgba(110, 231, 247, 0.05); top: -100px; left: -100px; }
+        .orb2 { width: 300px; height: 300px; background: rgba(167, 139, 250, 0.03); bottom: -50px; right: -50px; }
+
+        .builder-wrapper { 
+            height: calc(100vh - 76px); 
+            overflow: hidden; 
+            position: relative; 
+            z-index: 2; 
+        }
+
+        /* Responsive Breakpoints for Builder Panels */
+        @media (max-width: 991px) {
+            .builder-wrapper { height: auto; overflow: visible; display: flex; flex-direction: column; }
+            .editor-panel { height: auto !important; border-right: none !important; border-bottom: 1px solid var(--border); padding: 1.5rem !important; }
+            .preview-panel { height: auto !important; padding: 1.5rem 1rem !important; order: -1; } /* Preview on top for mobile */
+            .cv-document-wrapper { 
+                transform: scale(0.9); 
+                transform-origin: top center;
+                margin-bottom: -50px;
+            }
+        }
+        @media (max-width: 768px) {
+            .cv-document-wrapper { 
+                transform: scale(0.7); 
+                margin-bottom: -150px;
+            }
+        }
+        @media (max-width: 576px) {
+            .cv-document-wrapper { 
+                transform: scale(0.5); 
+                margin-bottom: -300px;
+            }
+            body { padding-top: 60px; }
+        }
+        
+        /* 3. Panel Styling */
+        .editor-panel {
+            height: 100%;
+            overflow-y: auto;
+            background: rgba(13, 17, 32, 0.4);
+            backdrop-filter: blur(8px);
+            border-right: 1px solid var(--border);
+            padding: 2.5rem !important;
+            -ms-overflow-style: none; scrollbar-width: none;
+        }
+        .editor-panel::-webkit-scrollbar { display: none; }
+        
+        .preview-panel {
+            height: 100%;
+            overflow-y: auto;
+            background: #11141d;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .cv-document-wrapper {
+            width: 100%;
+            max-width: 210mm;
+            background: white;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+            min-height: 297mm;
+            margin-bottom: 2rem;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        /* 4. Form Components */
+        .form-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.8rem !important;
+            margin-bottom: 2rem !important;
+            transition: var(--transition);
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem !important;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-transform: none; /* User specified headers in Syne Color accent */
+        }
+        .section-title i { color: var(--accent); opacity: 0.8; }
+
+        .form-label { 
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .form-control {
+            background-color: #0d1120 !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: var(--text-primary) !important;
+            border-radius: 8px !important;
+            padding: 0.75rem 1rem !important;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .form-control::placeholder { color: rgba(255,255,255,0.25); }
+        .form-control:focus {
+            background-color: #10152a !important;
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 3px var(--accent-glow) !important;
+            outline: none;
+        }
+
+        /* 5. Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--secondary)) !important;
+            border: none !important;
+            color: var(--bg) !important;
+            font-weight: 700 !important;
+            border-radius: 100px !important;
+            padding: 0.8rem 1.8rem !important;
+            transition: var(--transition) !important;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(110, 231, 247, 0.25) !important;
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.05) !important;
+            border: 1px solid var(--border) !important;
+            color: var(--text-primary) !important;
+            border-radius: 100px !important;
+            transition: var(--transition) !important;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.08) !important;
+            border-color: var(--accent) !important;
+        }
+
+        /* Dashed Add Buttons */
+        .btn-outline-primary.btn-sm.w-100 {
+            border: 1.5px dashed rgba(110, 231, 247, 0.3) !important;
+            background: transparent !important;
+            color: var(--accent) !important;
+            border-radius: 12px !important;
+            padding: 0.8rem !important;
+            font-weight: 600;
+            transition: var(--transition) !important;
+        }
+        .btn-outline-primary.btn-sm.w-100:hover {
+            background: rgba(110, 231, 247, 0.06) !important;
+            border-color: var(--accent) !important;
+            transform: none !important;
+        }
+
+        /* 6. Dynamic Items */
+        .dynamic-entry-box {
+            background: rgba(255, 255, 255, 0.02) !important;
+            border: 1px solid var(--border) !important;
+            padding: 1.5rem !important;
+            border-radius: 12px;
+            margin-bottom: 1.5rem !important;
+            position: relative;
+        }
+        .delete-entry-btn {
+            position: absolute;
+            top: 1.2rem; right: 1.2rem;
+            color: #ff5861;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+        .delete-entry-btn:hover { opacity: 1; transform: scale(1.1); }
+
+        /* 7. Tags */
+        .badge.bg-primary {
+            background-color: rgba(110, 231, 247, 0.1) !important;
+            border: 1px solid rgba(110, 231, 247, 0.25) !important;
+            color: var(--accent) !important;
+            border-radius: 100px !important;
+            font-weight: 500 !important;
+            padding: 0.5rem 1rem !important;
+        }
+
+        /* 8. Modal & Navbar */
+        .modal-content {
+            background: #0f1322 !important; /* Slightly lighter than pure bg */
+            border: 1px solid var(--border) !important;
+            border-radius: 20px !important;
+            color: var(--text-primary) !important;
+        }
+
+        .modal-header {
+            background: rgba(255, 255, 255, 0.02) !important;
+            border-bottom: 1px solid var(--border) !important;
+        }
+
+        .template-option {
+            background: rgba(255, 255, 255, 0.02) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 12px !important;
+            transition: var(--transition);
+        }
+        .template-option:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent) !important;
+            background: rgba(110, 231, 247, 0.05) !important;
+        }
+
+        .template-icon-box {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            padding: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        .template-option:hover .template-icon-box {
+            background: rgba(110, 231, 247, 0.1);
+            color: var(--accent);
+        }
+
+        /* Custom File Input Styling */
+        input[type="file"]::file-selector-button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            margin-right: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        input[type="file"]::file-selector-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        nav.glass-navbar {
+            background: rgba(8, 11, 20, 0.9) !important;
+            backdrop-filter: blur(20px) !important;
+            border-bottom: 1px solid var(--border) !important;
+        }
+        
+        /* Location Map */
+        #resume-map { 
+            width: 100%; height: 250px; border-radius: 12px; 
+            margin-top: 20px; border: 1px solid var(--border);
+            z-index: 1;
+        }
+
+        @media print {
+            body { padding: 0 !important; background: white !important; }
+            .navbar, .editor-panel, .preview-panel > *:not(.cv-document-wrapper), .orb { display: none !important; }
+            .builder-wrapper { height: auto !important; overflow: visible !important; display: block !important; }
+            .preview-panel { padding: 0 !important; background: white !important; height: auto !important; overflow: visible !important; }
+            .cv-document-wrapper { box-shadow: none !important; margin: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Glow Orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg glass-navbar fixed-top py-2 border-bottom" id="navbar">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <div class="logo-icon me-2" style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #080b14; font-weight: 800; font-size: 0.8rem;">⬡</div>
+                <span class="text-white" style="font-family: var(--font-family-title);">CV Generator</span>
+            </a>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-secondary btn-sm rounded-pill fw-medium d-none d-md-block" data-bs-toggle="modal" data-bs-target="#templateModal">Change Template</button>
+                <button type="button" id="download-doc-btn" class="btn btn-secondary btn-sm rounded-pill fw-bold shadow-sm px-3">
+                    <i class="bi bi-file-earmark-word me-1"></i> Download DOC
+                </button>
+                <button type="button" id="download-pdf-btn" class="btn btn-primary btn-sm rounded-pill fw-bold shadow-sm px-3">
+                    <i class="bi bi-file-earmark-pdf me-1"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Template Selection Modal -->
+    <div class="modal fade" id="templateModal" tabindex="-1" aria-labelledby="templateModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header border-bottom px-4">
+                    <h5 class="modal-title fw-bold text-white" id="templateModalLabel"><i class="bi bi-palette me-2"></i> Choose a Template</h5>
+                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="template-option p-2 text-center cursor-pointer" onclick="changeTemplate('template1')" data-bs-dismiss="modal">
+                                <div class="template-icon-box"><i class="bi bi-file-text"></i></div>
+                                <span class="small fw-medium">Minimalist</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="template-option p-2 text-center cursor-pointer" onclick="changeTemplate('template2')" data-bs-dismiss="modal">
+                                <div class="template-icon-box"><i class="bi bi-brush"></i></div>
+                                <span class="small fw-medium">Creative</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="template-option p-2 text-center cursor-pointer" onclick="changeTemplate('template3')" data-bs-dismiss="modal">
+                                <div class="template-icon-box"><i class="bi bi-briefcase"></i></div>
+                                <span class="small fw-medium">Executive</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="template-option p-2 text-center cursor-pointer" onclick="changeTemplate('template4')" data-bs-dismiss="modal">
+                                <div class="template-icon-box"><i class="bi bi-buildings"></i></div>
+                                <span class="small fw-medium">Corporate</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="template-option p-2 text-center cursor-pointer" onclick="changeTemplate('template5')" data-bs-dismiss="modal">
+                                <div class="template-icon-box"><i class="bi bi-stars"></i></div>
+                                <span class="small fw-medium">Elegant</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="template-option p-2 text-center cursor-pointer" onclick="changeTemplate('template6')" data-bs-dismiss="modal">
+                                <div class="template-icon-box" style="background: #1a1f33;"><i class="bi bi-moon-stars text-info"></i></div>
+                                <span class="small fw-medium">Dark Mode</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="template-option p-2 text-center cursor-pointer" onclick="changeTemplate('template7')" data-bs-dismiss="modal">
+                                <div class="template-icon-box" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="bi bi-lightning"></i></div>
+                                <span class="small fw-medium">Minimal Modern</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="template-option p-2 text-center cursor-pointer" onclick="changeTemplate('template8')" data-bs-dismiss="modal">
+                                <div class="template-icon-box" style="background: #111420;"><i class="bi bi-layout-sidebar-inset"></i></div>
+                                <span class="small fw-medium">Sidebar Pro</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid p-0">
+        <div class="row g-0 builder-wrapper">
+            
+            <!-- LEFT PANEL: USER INPUT FORM -->
+            <div class="col-lg-5 editor-panel">
+                <div class="mb-4">
+                    <h2 class="fw-bolder">Resume Details</h2>
+                    <p class="text-muted small">Fill out the form below. Your CV will update instantly on the right.</p>
+                </div>
+
+                <form id="cv-form">
+                    
+                    <!-- Personal Info -->
+                    <div class="form-section">
+                        <div class="section-title"><i class="bi bi-person-badge"></i> Personal Info</div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small fw-medium">Profile Picture</label>
+                            <input type="file" class="form-control form-control-sm" id="inp-image" accept="image/*">
+                        </div>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-medium">Full Name</label>
+                                <input type="text" class="form-control" id="inp-name" placeholder="e.g. John Doe">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-medium">Job Title</label>
+                                <input type="text" class="form-control" id="inp-title" placeholder="e.g. Software Engineer">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-medium">Email</label>
+                                <input type="email" class="form-control" id="inp-email" placeholder="john@example.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-medium">Phone</label>
+                                <input type="text" class="form-control" id="inp-phone" placeholder="+1 234 567 890">
+                            </div>
+                            <!-- Social Links -->
+                            <div class="col-md-4">
+                                <label class="form-label small fw-medium">LinkedIn</label>
+                                <input type="text" class="form-control form-control-sm" id="inp-linkedin" placeholder="linkedin.com/in/user">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-medium">GitHub</label>
+                                <input type="text" class="form-control form-control-sm" id="inp-github" placeholder="github.com/user">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-medium">Portfolio</label>
+                                <input type="text" class="form-control form-control-sm" id="inp-portfolio" placeholder="yourwebsite.com">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label small fw-medium">Location</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="inp-location" placeholder="e.g. New York, USA">
+                                    <button class="btn btn-outline-primary" type="button" id="btn-detect-location" title="Detect My Location">
+                                        <i class="bi bi-crosshair"></i> Detect
+                                    </button>
+                                    <button class="btn btn-outline-secondary" type="button" id="btn-update-map" title="Update Map Preview">
+                                        <i class="bi bi-geo-alt"></i> Update Map
+                                    </button>
+                                </div>
+                                <small class="text-muted" style="font-size:0.75rem;">Click <strong>Detect</strong> to auto-detect your GPS location, or type manually and click <strong>Update Map</strong>.</small>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-medium">Profile Summary</label>
+                                <textarea class="form-control" id="inp-summary" rows="4" placeholder="Briefly describe your professional background and goals..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="form-section">
+                        <div class="section-title"><i class="bi bi-briefcase"></i> Experience</div>
+                        <div id="experience-container"></div>
+                        <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-medium mt-2" onclick="addExperience()">
+                            <i class="bi bi-plus-lg"></i> Add Experience
+                        </button>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-section">
+                        <div class="section-title"><i class="bi bi-mortarboard"></i> Education</div>
+                        <div id="education-container"></div>
+                        <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-medium mt-2" onclick="addEducation()">
+                            <i class="bi bi-plus-lg"></i> Add Education
+                        </button>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="form-section">
+                        <div class="section-title"><i class="bi bi-laptop"></i> Projects</div>
+                        <div id="projects-container"></div>
+                        <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-medium mt-2" onclick="addProject()">
+                            <i class="bi bi-plus-lg"></i> Add Project
+                        </button>
+                    </div>
+
+                    <!-- Certifications -->
+                    <div class="form-section">
+                        <div class="section-title"><i class="bi bi-award"></i> Certifications</div>
+                        <div id="certs-container"></div>
+                        <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-medium mt-2" onclick="addCert()">
+                            <i class="bi bi-plus-lg"></i> Add Certification
+                        </button>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="form-section">
+                        <div class="section-title"><i class="bi bi-translate"></i> Languages</div>
+                        <div id="langs-container"></div>
+                        <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-medium mt-2" onclick="addLang()">
+                            <i class="bi bi-plus-lg"></i> Add Language
+                        </button>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-section">
+                        <div class="section-title"><i class="bi bi-lightning-charge"></i> Skills</div>
+                        <div class="d-flex gap-2 mb-3">
+                            <input type="text" class="form-control" id="inp-skill-text" placeholder="e.g. JavaScript, Project Management">
+                            <button type="button" class="btn btn-primary px-3" id="btn-add-skill"><i class="bi bi-plus-lg"></i></button>
+                        </div>
+                        <div id="skills-badge-container" class="d-flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Interests -->
+                    <div class="form-section">
+                        <div class="section-title"><i class="bi bi-bicycle"></i> Interests / Hobbies</div>
+                        <div class="d-flex gap-2 mb-3">
+                            <input type="text" class="form-control" id="inp-interest-text" placeholder="e.g. Photography, Hiking">
+                            <button type="button" class="btn btn-primary px-3" id="btn-add-interest"><i class="bi bi-plus-lg"></i></button>
+                        </div>
+                        <div id="interests-badge-container" class="d-flex flex-wrap gap-2"></div>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- RIGHT PANEL: LIVE PREVIEW -->
+            <div class="col-lg-7 preview-panel">
+                <div class="cv-document-wrapper" id="cv-preview-container">
+                    
+                    <!-- SEMANTIC CV STRUCTURE -->
+                    <div id="cv-document" class="cv-layout">
+                        
+                        <!-- Header Area -->
+                        <header class="cv-header" style="display: none;">
+                            <div class="cv-profile-img-container">
+                                <img id="preview-image" src="" alt="Profile" style="display: none;">
+                            </div>
+                            <div class="cv-header-text">
+                                <h1 class="cv-name" id="preview-name"></h1>
+                                <h2 class="cv-title" id="preview-title"></h2>
+                                <div class="cv-contact-info">
+                                    <span class="cv-contact-item" id="wrap-email"><i class="bi bi-envelope-fill"></i> <span id="preview-email"></span></span>
+                                    <span class="cv-contact-item" id="wrap-phone"><i class="bi bi-telephone-fill"></i> <span id="preview-phone"></span></span>
+                                    <span class="cv-contact-item" id="wrap-location"><i class="bi bi-geo-alt-fill"></i> <span id="preview-location"></span></span>
+                                    <span id="wrap-linkedin" class="cv-contact-item cv-contact-linkedin"><i class="bi bi-linkedin"></i> <span id="preview-linkedin"></span></span>
+                                    <span id="wrap-github" class="cv-contact-item cv-contact-github"><i class="bi bi-github"></i> <span id="preview-github"></span></span>
+                                    <span id="wrap-portfolio" class="cv-contact-item cv-contact-portfolio"><i class="bi bi-link-45deg"></i> <span id="preview-portfolio"></span></span>
+                                </div>
+                            </div>
+                        </header>
+
+                        <!-- Body Area -->
+                        <main class="cv-body">
+                            
+                            <!-- Main Column -->
+                            <div class="cv-main-col">
+                                <!-- Summary Section -->
+                                <section class="cv-section cv-summary-section" style="display: none;">
+                                    <h3 class="cv-section-title">Profile</h3>
+                                    <div class="cv-section-content">
+                                        <p id="preview-summary"></p>
+                                    </div>
+                                </section>
+
+                                <!-- Experience Section -->
+                                <section class="cv-section cv-experience-section" style="display: none;">
+                                    <h3 class="cv-section-title">Experience</h3>
+                                    <div class="cv-section-content" id="preview-experience-list"></div>
+                                </section>
+                                
+                                <!-- Education Section -->
+                                <section class="cv-section cv-education-section" style="display: none;">
+                                    <h3 class="cv-section-title">Education</h3>
+                                    <div class="cv-section-content" id="preview-education-list"></div>
+                                </section>
+
+                                <!-- Projects Section -->
+                                <section class="cv-section cv-projects-section" style="display: none;">
+                                    <h3 class="cv-section-title">Projects</h3>
+                                    <div class="cv-section-content" id="preview-projects-list"></div>
+                                </section>
+                            </div>
+
+                            <!-- Sidebar Column -->
+                            <div class="cv-sidebar-col">
+                                <!-- Skills Section -->
+                                <section class="cv-section cv-skills-section" style="display: none;">
+                                    <h3 class="cv-section-title">Skills</h3>
+                                    <div class="cv-section-content">
+                                        <ul class="cv-skills-list" id="preview-skills-list"></ul>
+                                    </div>
+                                </section>
+
+                                <!-- Certs Section -->
+                                <section class="cv-section cv-certs-section" style="display: none;">
+                                    <h3 class="cv-section-title">Certifications</h3>
+                                    <div class="cv-section-content">
+                                        <ul class="cv-skills-list" id="preview-certs-list" style="list-style:none; padding:0;"></ul>
+                                    </div>
+                                </section>
+
+                                <!-- Languages Section -->
+                                <section class="cv-section cv-langs-section" style="display: none;">
+                                    <h3 class="cv-section-title">Languages</h3>
+                                    <div class="cv-section-content">
+                                        <ul class="cv-skills-list" id="preview-langs-list"></ul>
+                                    </div>
+                                </section>
+
+                                <!-- Interests Section -->
+                                <section class="cv-section cv-interests-section" style="display: none;">
+                                    <h3 class="cv-section-title">Interests</h3>
+                                    <div class="cv-section-content">
+                                        <ul class="cv-skills-list" id="preview-interests-list"></ul>
+                                    </div>
+                                </section>
+                            </div>
+
+                        </main>
+
+                        <!-- Universal Map Section -->
+                        <div id="resume-map-wrapper" style="display: none;">
+                            <h3 class="cv-section-title">Location</h3>
+                            <div id="resume-map"></div>
+                        </div>
+                    </div>
+                    <!-- END OF SEMANTIC CV STRUCTURE -->
+                    
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- UNIVERSAL EXPORT TEMPLATE (Hidden) -->
+    <div id="resume-export-template" style="display:none;">
+        <div class="export-page">
+            <header class="export-header">
+                <div class="export-profile-img-container">
+                    <img id="export-image" src="" alt="Profile">
+                </div>
+                <div class="export-header-text">
+                    <h1 id="export-name"></h1>
+                    <h2 id="export-title"></h2>
+                    <div class="export-contact-info">
+                        <span id="export-email"></span> | <span id="export-phone"></span> | <span id="export-location"></span>
+                        <div id="export-socials" style="margin-top: 5pt;"></div>
+                    </div>
+                </div>
+                <div id="export-map-container"></div>
+            </header>
+
+            <div class="export-body">
+                <section class="export-section" id="export-summary-section">
+                    <h3 class="export-section-title">Professional Summary</h3>
+                    <p id="export-summary"></p>
+                </section>
+
+                <section class="export-section" id="export-experience-section">
+                    <h3 class="export-section-title">Work Experience</h3>
+                    <div id="export-experience-list"></div>
+                </section>
+
+                <section class="export-section" id="export-education-section">
+                    <h3 class="export-section-title">Education</h3>
+                    <div id="export-education-list"></div>
+                </section>
+
+                <section class="export-section" id="export-projects-section">
+                    <h3 class="export-section-title">Projects</h3>
+                    <div id="export-projects-list"></div>
+                </section>
+
+                <div class="export-grid-two-col">
+                    <div class="export-col">
+                        <section class="export-section">
+                            <h3 class="export-section-title">Skills</h3>
+                            <ul id="export-skills-list"></ul>
+                        </section>
+                        <section class="export-section">
+                            <h3 class="export-section-title">Certifications</h3>
+                            <ul id="export-certs-list"></ul>
+                        </section>
+                    </div>
+                    <div class="export-col">
+                        <section class="export-section">
+                            <h3 class="export-section-title">Languages</h3>
+                            <ul id="export-langs-list"></ul>
+                        </section>
+                        <section class="export-section">
+                            <h3 class="export-section-title">Interests</h3>
+                            <ul id="export-interests-list"></ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Builder Logic -->
+    <script src="builder.js?v=20260314_5"></script>
+</body>
+</html>

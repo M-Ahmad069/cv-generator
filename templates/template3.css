@@ -1,0 +1,151 @@
+/* template3.css - The Executive */
+.cv-layout {
+    font-family: 'Georgia', serif;
+    padding: 60px 80px;
+    color: #1e293b;
+    background-color: white;
+    line-height: 1.7;
+}
+
+.cv-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Executives often omit photos, but if provided we style it elegantly */
+.cv-profile-img-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.cv-profile-img-container img {
+    width: 90px;
+    height: 90px;
+    border-radius: 5px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.cv-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -1px;
+    margin: 0 0 10px 0;
+}
+
+.cv-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    color: #334155;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 20px 0;
+}
+
+.cv-contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px 30px;
+    font-size: 0.9rem;
+    color: #475569;
+    font-family: 'Inter', sans-serif;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.cv-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.cv-body {
+    border-top: 3px solid #0f172a;
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column; /* Single column flow for formal reading */
+}
+
+.cv-main-col, .cv-sidebar-col {
+    width: 100%;
+}
+
+.cv-section {
+    margin-bottom: 35px;
+}
+
+.cv-section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #0f172a;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+.cv-item {
+    margin-bottom: 25px;
+}
+
+.cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+}
+
+.cv-item-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.cv-item-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.cv-item-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+.cv-item-desc {
+    font-size: 1rem;
+    color: #334155;
+}
+
+.cv-skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cv-skills-list li {
+    font-family: 'Inter', sans-serif;
+    background-color: #f1f5f9;
+    padding: 5px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0f172a;
+    border-radius: 4px;
+}

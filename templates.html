@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Template - CV Generator</title>
+    
+    <!-- Google Fonts: Inter as an alternative modern SaaS font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- AOS Scroll Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .template-preview-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .template-preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        .template-img-ph {
+            height: 250px;
+            background-color: var(--bg-light);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        /* Page specific fixes */
+        body { padding-top: 80px; } /* For fixed navbar */
+        #antigravity-canvas { z-index: -1; }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animated Canvas -->
+    <canvas id="antigravity-canvas"></canvas>
+
+    <!-- Glassmorphic Navbar -->
+    <nav class="navbar navbar-expand-lg glass-navbar fixed-top py-3 transition-all" id="navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="index.html">
+                <i class="bi bi-layers-half fs-3 me-2 text-gradient"></i> CV Generator
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium px-3" href="index.html#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fw-medium px-3" href="templates.html">Templates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium px-3" href="builder.html">Builder</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Templates Selection Section -->
+    <main class="container py-5 my-5 z-1 position-relative">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h1 class="display-4 fw-bolder text-dark mb-3">Choose Your Resume Template</h1>
+            <p class="lead text-muted">Select a template to start creating your perfect, professional CV</p>
+        </div>
+        
+        <div class="row g-5">
+            <!-- Template 1: Minimal -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm template-preview-card bg-white h-100">
+                    <div class="template-img-ph d-flex align-items-center justify-content-center w-100 position-relative">
+                        <!-- Tiny SVG mock for Minimal -->
+                        <div class="bg-white shadow p-3 w-50 h-75 d-flex flex-column rounded">
+                           <div class="bg-dark rounded-pill w-50 mb-2 h-8px"></div>
+                           <div class="bg-secondary opacity-50 rounded-pill w-25 mb-3 h-4px"></div>
+                           <div class="bg-primary-subtle rounded w-100 mb-2 h-6px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-75 mb-1 h-4px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-50 mb-3 h-4px"></div>
+                           <div class="bg-primary-subtle rounded w-100 mb-2 h-6px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="fw-bold mb-2">The Minimalist</h4>
+                        <p class="text-muted small mb-4">Clean, classic, and effective. Highly ATS friendly.</p>
+                        <button class="btn btn-primary rounded-pill px-4 py-2 fw-semibold w-100 btn-hover-effect" onclick="selectTemplate('template1')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 2: Creative -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm template-preview-card bg-white h-100">
+                    <div class="template-img-ph d-flex align-items-center justify-content-center w-100 position-relative">
+                        <!-- Tiny SVG mock for Creative -->
+                        <div class="bg-white shadow w-50 h-75 d-flex rounded overflow-hidden">
+                           <div class="bg-primary w-25 h-100 text-white p-2">
+                               <div class="bg-white rounded-circle opacity-50 mx-auto mb-2 w-100" style="aspect-ratio: 1"></div>
+                               <div class="bg-white opacity-25 rounded mt-2 w-100 h-4px"></div>
+                           </div>
+                           <div class="w-75 p-2 bg-white">
+                               <div class="bg-dark rounded-pill w-75 mb-3 h-8px mt-1"></div>
+                               <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                               <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                               <div class="bg-secondary opacity-25 rounded w-50 mb-3 h-4px"></div>
+                               <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                               <div class="bg-secondary opacity-25 rounded w-75 mb-1 h-4px"></div>
+                           </div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="fw-bold mb-2">The Creative</h4>
+                        <p class="text-muted small mb-4">Modern side-column design with a pop of color.</p>
+                        <button class="btn btn-primary rounded-pill px-4 py-2 fw-semibold w-100 btn-hover-effect" onclick="selectTemplate('template2')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 3: Executive -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm template-preview-card bg-white h-100">
+                    <div class="template-img-ph d-flex align-items-center justify-content-center w-100 position-relative">
+                        <!-- Tiny SVG mock for Executive -->
+                        <div class="bg-white shadow p-3 w-50 h-75 d-flex flex-column rounded border-top border-4 border-info">
+                           <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                               <div class="w-50">
+                                   <div class="bg-dark rounded-pill w-100 mb-1 h-8px"></div>
+                                   <div class="bg-secondary opacity-50 rounded-pill w-50 h-4px"></div>
+                               </div>
+                           </div>
+                           <div class="row g-2">
+                               <div class="col-6">
+                                   <div class="bg-info-subtle rounded w-100 mb-1 h-4px"></div>
+                                   <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                                   <div class="bg-secondary opacity-25 rounded w-75 h-4px"></div>
+                               </div>
+                               <div class="col-6">
+                                   <div class="bg-info-subtle rounded w-100 mb-1 h-4px"></div>
+                                   <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                                   <div class="bg-secondary opacity-25 rounded w-75 h-4px"></div>
+                               </div>
+                           </div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="fw-bold mb-2">The Executive</h4>
+                        <p class="text-muted small mb-4">A structured, formal two-column layout for professionals.</p>
+                        <button class="btn btn-primary rounded-pill px-4 py-2 fw-semibold w-100 btn-hover-effect" onclick="selectTemplate('template3')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 4: Corporate -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm template-preview-card bg-white h-100">
+                    <div class="template-img-ph d-flex align-items-center justify-content-center w-100 position-relative">
+                        <!-- Tiny SVG mock for Corporate -->
+                        <div class="bg-white shadow p-3 w-50 h-75 d-flex flex-column rounded border border-2 border-primary">
+                           <div class="bg-primary text-white p-2 mb-2 text-center rounded">
+                               <div class="bg-white opacity-75 rounded-pill w-75 mx-auto h-6px mb-1"></div>
+                               <div class="bg-white opacity-50 rounded-pill w-50 mx-auto h-4px"></div>
+                           </div>
+                           <div class="bg-dark rounded-pill w-50 mb-2 h-6px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-75 mb-3 h-4px"></div>
+                           <div class="bg-dark rounded-pill w-50 mb-2 h-6px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="fw-bold mb-2">The Corporate</h4>
+                        <p class="text-muted small mb-4">A standard, ATS-friendly layout favored by large enterprises.</p>
+                        <button class="btn btn-primary rounded-pill px-4 py-2 fw-semibold w-100 btn-hover-effect" onclick="selectTemplate('template4')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 5: Elegant -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm template-preview-card bg-white h-100">
+                    <div class="template-img-ph d-flex align-items-center justify-content-center w-100 position-relative" style="background-color: #FAF9F6;">
+                        <!-- Tiny SVG mock for Elegant -->
+                        <div class="bg-white shadow-sm p-3 w-50 h-75 d-flex flex-column rounded border border-light">
+                           <div class="text-center mb-3">
+                               <div class="border border-dark rounded-circle mx-auto mb-2" style="width:30px; height:30px;"></div>
+                               <div class="bg-dark rounded-pill w-75 mx-auto h-4px max-w-100"></div>
+                           </div>
+                           <div class="d-flex gap-2">
+                               <div class="w-25 text-end">
+                                   <div class="bg-secondary opacity-50 rounded-pill w-100 h-4px mb-1"></div>
+                               </div>
+                               <div class="w-75 border-start ps-2">
+                                   <div class="bg-dark rounded-pill w-100 mb-1 h-4px"></div>
+                                   <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                                   <div class="bg-secondary opacity-25 rounded w-75 h-4px"></div>
+                               </div>
+                           </div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="fw-bold mb-2">The Elegant</h4>
+                        <p class="text-muted small mb-4">Sophisticated typography and generous whitespace.</p>
+                        <button class="btn btn-primary rounded-pill px-4 py-2 fw-semibold w-100 btn-hover-effect" onclick="selectTemplate('template5')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 6: Dark Mode -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm template-preview-card bg-white h-100">
+                    <div class="template-img-ph d-flex align-items-center justify-content-center w-100 position-relative bg-dark">
+                        <!-- Tiny SVG mock for Dark Mode -->
+                        <div class="bg-black shadow p-3 w-50 h-75 d-flex flex-column rounded border border-secondary">
+                           <div class="bg-light opacity-75 rounded-pill w-50 mb-2 h-8px"></div>
+                           <div class="bg-primary opacity-75 rounded-pill w-25 mb-3 h-4px"></div>
+                           <div class="bg-light opacity-50 rounded w-100 mb-1 h-4px"></div>
+                           <div class="bg-light opacity-50 rounded w-75 mb-3 h-4px"></div>
+                           <div class="bg-primary opacity-75 rounded-pill w-50 mb-2 h-4px"></div>
+                           <div class="bg-light opacity-50 rounded w-100 mb-1 h-4px"></div>
+                           <div class="bg-light opacity-50 rounded w-100 mb-1 h-4px"></div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="fw-bold mb-2">Dark Mode</h4>
+                        <p class="text-muted small mb-4">A sleek, developer-friendly dark theme designed to stand out.</p>
+                        <button class="btn btn-primary rounded-pill px-4 py-2 fw-semibold w-100 btn-hover-effect" onclick="selectTemplate('template6')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 7: Minimal Modern -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700">
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm template-preview-card bg-white h-100">
+                    <div class="template-img-ph d-flex align-items-center justify-content-center w-100 position-relative">
+                        <!-- Tiny SVG mock for Minimal Modern -->
+                        <div class="bg-white shadow p-3 w-50 h-75 d-flex flex-column rounded">
+                           <div class="d-flex justify-content-between mb-3">
+                               <div class="w-50">
+                                   <div class="bg-dark rounded-pill w-100 mb-1 h-8px"></div>
+                                   <div class="bg-secondary opacity-50 rounded-pill w-75 h-4px"></div>
+                               </div>
+                               <div class="bg-success opacity-50 rounded-circle w-25px h-25px"></div>
+                           </div>
+                           <div class="bg-success-subtle rounded w-100 mb-2 h-6px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                           <div class="bg-secondary opacity-25 rounded w-75 mb-1 h-4px"></div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="fw-bold mb-2">Minimal Modern</h4>
+                        <p class="text-muted small mb-4">A crisp, contemporary layout with subtle accent colors.</p>
+                        <button class="btn btn-primary rounded-pill px-4 py-2 fw-semibold w-100 btn-hover-effect" onclick="selectTemplate('template7')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 8: Sidebar Professional -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="800">
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm template-preview-card bg-white h-100">
+                    <div class="template-img-ph d-flex align-items-center justify-content-center w-100 position-relative">
+                        <!-- Tiny SVG mock for Sidebar Professional -->
+                        <div class="bg-white shadow w-50 h-75 d-flex rounded overflow-hidden border border-secondary">
+                           <div class="bg-dark w-35 h-100 text-white p-2">
+                               <div class="bg-white opacity-50 rounded-circle mx-auto mb-2 w-75" style="aspect-ratio: 1"></div>
+                               <div class="bg-white opacity-25 rounded mt-2 w-100 h-4px mb-1"></div>
+                               <div class="bg-white opacity-25 rounded w-75 h-4px"></div>
+                           </div>
+                           <div class="w-65 p-2 bg-white">
+                               <div class="bg-dark rounded-pill w-100 mb-2 h-8px mt-1"></div>
+                               <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                               <div class="bg-secondary opacity-25 rounded w-100 mb-3 h-4px"></div>
+                               <div class="bg-primary opacity-50 rounded w-50 mb-1 h-4px"></div>
+                               <div class="bg-secondary opacity-25 rounded w-100 mb-1 h-4px"></div>
+                           </div>
+                        </div>
+                    </div>
+                    <div class="card-body text-center p-4">
+                        <h4 class="fw-bold mb-2">Sidebar Pro</h4>
+                        <p class="text-muted small mb-4">A striking dark-sidebar template that organizes info perfectly.</p>
+                        <button class="btn btn-primary rounded-pill px-4 py-2 fw-semibold w-100 btn-hover-effect" onclick="selectTemplate('template8')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-4 bg-light border-top border-secondary-subtle position-relative z-1 mt-auto">
+        <div class="container text-center text-muted small">
+            <p>&copy; 2026 CV Generator - All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="particles.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        // Initialize AOS
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({ duration: 800, once: true });
+        });
+
+        // Redirect to builder with selected template as query param
+        function selectTemplate(templateName) {
+            window.location.href = `builder.html?template=${templateName}`;
+        }
+    </script>
+</body>
+</html>

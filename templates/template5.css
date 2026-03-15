@@ -1,0 +1,194 @@
+/* template5.css - The Elegant */
+.cv-layout {
+    font-family: 'Georgia', serif;
+    padding: 50px 70px;
+    color: #444444;
+    background-color: #FAF9F6;
+    line-height: 1.8;
+}
+
+.cv-header {
+    text-align: center;
+    border-bottom: 1px solid #D4AF37;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+}
+
+.cv-profile-img-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.cv-profile-img-container img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #D4AF37;
+    padding: 3px;
+}
+
+.cv-name {
+    font-size: 2.6rem;
+    font-weight: 400;
+    color: #111111;
+    letter-spacing: 2px;
+    margin: 0 0 10px 0;
+}
+
+.cv-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    color: #666666;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0 0 20px 0;
+}
+
+.cv-contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    font-size: 0.9rem;
+    color: #666666;
+    font-family: 'Inter', sans-serif;
+}
+
+.cv-contact-item i {
+    color: #D4AF37;
+    margin-right: 5px;
+}
+
+.cv-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.cv-main-col, .cv-sidebar-col {
+    width: 100%;
+}
+
+.cv-section {
+    margin-bottom: 40px;
+}
+
+.cv-section-title {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #111111;
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.cv-section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background-color: #D4AF37;
+    margin: 10px auto 0;
+}
+
+.cv-item {
+    margin-bottom: 30px;
+    display: flex; /* Elegant timeline approach */
+    gap: 30px;
+}
+
+.cv-item-header {
+    width: 25%;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.cv-item-title {
+    margin: 0;
+    display: none; /* Hide title here, move structurally via flex order if possible, or assume it's company */
+}
+
+/* Structural tweak for elegant timeline */
+.cv-item-header .cv-item-title {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #111111;
+}
+
+.cv-item-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: #888888;
+}
+
+.cv-item-content-wrapper {
+    flex-grow: 1;
+    border-left: 1px solid #eeeeee;
+    padding-left: 25px;
+    position: relative;
+    padding-top: 2px;
+}
+
+/* Simulate the wrapping structure since we can't fully rewrite HTML per-template without complex JS, 
+   instead we'll apply flex to cv-item-header and next sibling if needed. 
+   Given the static HTML: */
+
+.cv-item {
+    flex-direction: column;
+    gap: 5px;
+}
+.cv-item-header {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 5px;
+}
+.cv-item-title {
+    font-size: 1.2rem;
+    color: #111111;
+}
+.cv-item-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    color: #D4AF37;
+}
+
+.cv-item-desc {
+    font-size: 0.95rem;
+    color: #444444;
+}
+
+.cv-skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    font-family: 'Inter', sans-serif;
+}
+
+.cv-skills-list li {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #444444;
+    text-transform: uppercase;
+}
+.cv-skills-list li::after {
+    content: "•";
+    color: #D4AF37;
+    margin-left: 15px;
+}
+.cv-skills-list li:last-child::after {
+    display: none;
+}

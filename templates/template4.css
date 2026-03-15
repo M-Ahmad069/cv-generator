@@ -1,0 +1,147 @@
+/* template4.css - The Corporate */
+.cv-layout {
+    font-family: 'Arial', sans-serif;
+    padding: 0;
+    color: #333333;
+    background-color: white;
+    line-height: 1.6;
+}
+
+.cv-header {
+    background-color: #f8f9fa;
+    text-align: center;
+    padding: 40px;
+    border-bottom: 4px solid #0d6efd;
+}
+
+.cv-profile-img-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.cv-profile-img-container img {
+    width: 120px;
+    height: 120px;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cv-name {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #212529;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 5px 0;
+}
+
+.cv-title {
+    font-size: 1.3rem;
+    color: #0d6efd;
+    font-weight: 600;
+    margin: 0 0 15px 0;
+}
+
+.cv-contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.95rem;
+    color: #495057;
+}
+
+.cv-contact-item i {
+    color: #0d6efd;
+    margin-right: 5px;
+}
+
+.cv-body {
+    padding: 40px;
+}
+
+.cv-main-col {
+    width: 65%;
+    float: left;
+    padding-right: 40px;
+}
+
+.cv-sidebar-col {
+    width: 35%;
+    float: left;
+    padding-left: 20px;
+    border-left: 1px solid #dee2e6;
+}
+
+.cv-body::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.cv-section {
+    margin-bottom: 30px;
+}
+
+.cv-section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #212529;
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.cv-item {
+    margin-bottom: 25px;
+}
+
+.cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+}
+
+.cv-item-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #212529;
+    margin: 0;
+}
+
+.cv-item-meta {
+    font-size: 0.9rem;
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+.cv-item-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+    font-style: italic;
+}
+
+.cv-item-desc {
+    font-size: 0.95rem;
+    color: #495057;
+    margin: 0;
+}
+
+.cv-skills-list {
+    list-style: square;
+    padding: 0 0 0 20px;
+    margin: 0;
+}
+
+.cv-skills-list li {
+    padding: 4px 0;
+    font-size: 0.95rem;
+    color: #495057;
+}

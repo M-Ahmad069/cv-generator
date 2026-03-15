@@ -1,0 +1,192 @@
+/* template8.css - Sidebar Professional */
+.cv-layout {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    min-height: 297mm;
+    background-color: white;
+    color: #333333;
+}
+
+.cv-header {
+    display: none; /* We will move header elements into sidebar structurally using flex, or just rely on the existing HTML and override heavily */
+}
+
+/* Because the HTML structure is fixed (header on top, body below with main-col and sidebar-col),
+   we simulate a full height sidebar by styling the entire layout differently. */
+
+/* Structural Overhaul using Floats to allow independent column heights */
+.cv-layout {
+    display: block;
+    min-height: 297mm;
+    background: linear-gradient(90deg, #212529 32%, #ffffff 32%);
+    overflow: hidden;
+}
+
+.cv-header {
+    width: 32%;
+    float: left;
+    background-color: #212529;
+    color: white;
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 10;
+}
+
+.cv-body {
+    display: block;
+    width: 100%;
+}
+
+.cv-main-col {
+    width: 68%;
+    float: right;
+    padding: 50px 45px 10px;
+    color: #333;
+    background-color: white;
+}
+
+.cv-sidebar-col {
+    width: 32%;
+    float: left;
+    clear: left;
+    background-color: #212529;
+    color: white;
+    padding: 0 25px 40px;
+}
+
+/* Adjustments for Sidebar Pro specific elements */
+.cv-sidebar-col .cv-section:first-child {
+    margin-top: 0; /* No longer need fixed margin as grid stacks them naturally */
+}
+
+.cv-profile-img-container img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 4px solid #495057;
+}
+
+.cv-name {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 10px 0;
+    line-height: 1.1;
+}
+
+.cv-title {
+    font-size: 1.1rem;
+    color: #adb5bd;
+    font-weight: 400;
+    margin: 0 0 20px 0;
+}
+
+.cv-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: #ced4da;
+    text-align: left;
+    width: 100%;
+}
+
+.cv-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+}
+
+.cv-contact-item i {
+    width: 20px;
+    color: #6ee7f7;
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+/* Main Content Styles */
+.cv-main-col .cv-section-title,
+#resume-map-wrapper .cv-section-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #212529;
+    text-transform: uppercase;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+#resume-map-wrapper {
+    width: 68%;
+    float: right;
+    clear: right;
+    padding: 0 45px 50px;
+    background-color: white; /* Ensure white background match */
+}
+
+#resume-map {
+    border: 1px solid #dee2e6;
+}
+
+.cv-sidebar-col .cv-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    border-bottom: 1px solid #495057;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.cv-item {
+    margin-bottom: 25px;
+}
+
+.cv-item-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+}
+
+.cv-item-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #212529;
+    margin: 0 0 5px 0;
+}
+
+.cv-item-meta {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.cv-item-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 10px;
+}
+
+.cv-skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cv-skills-list li {
+    padding: 5px 0;
+    font-size: 0.9rem;
+    color: #ced4da;
+    border-bottom: 1px solid #343a40;
+}
+.cv-skills-list li:last-child {
+    border-bottom: none;
+}
